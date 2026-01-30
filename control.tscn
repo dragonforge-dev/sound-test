@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://btksxy5ipbvkv"]
+
+[ext_resource type="Script" uid="uid://c55kjkcpwsiex" path="res://button.gd" id="1_qtu10"]
+[ext_resource type="AudioStream" uid="uid://cwf64gpjkba2g" path="res://Dragonforge Theme (Tavern Version).mp3" id="2_ee4bf"]
+[ext_resource type="AudioStream" uid="uid://d04qdcvjcjgqg" path="res://dragonforge_theme.mp3" id="3_kbped"]
+
+[node name="Control" type="Control" unique_id=1945687252]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1078060078]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="VBoxContainer" unique_id=1670038358 node_paths=PackedStringArray("player")]
+layout_mode = 2
+text = "Play Main Bus"
+script = ExtResource("1_qtu10")
+player = NodePath("../../Main")
+
+[node name="Button2" type="Button" parent="VBoxContainer" unique_id=1387933740 node_paths=PackedStringArray("player")]
+layout_mode = 2
+text = "Play Music Bus"
+script = ExtResource("1_qtu10")
+player = NodePath("../../Music")
+
+[node name="Main" type="AudioStreamPlayer" parent="." unique_id=893607728]
+stream = ExtResource("2_ee4bf")
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=114150860]
+stream = ExtResource("3_kbped")
+bus = &"Music"
